@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1 - 2026-12-17
+
+- **The `find` and `summarize` descriptions fit the Agent Skills limit of 1024 characters.**
+  They were 1328 and 1147, which tools that enforce the limit (GitHub Copilot CLI among
+  them) may shorten or skip. A few example phrases were dropped; what each skill does and
+  when it is used is unchanged. `scripts/check.sh` now fails on a skill name over 64
+  characters or a description over 1024. No script change.
+
 ## 0.6.0 - 2026-11-15
 
 - **The tour is now `sessions-briefing`; it was `brain-dump`.** Type

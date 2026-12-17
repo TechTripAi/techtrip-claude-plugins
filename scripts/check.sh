@@ -44,6 +44,12 @@ for p in plugins/*/; do
         [ -f "$md" ] || { fail "$name/$sname: no SKILL.md"; continue; }
         fm="$(awk 'NR>1 && /^---/{exit} /^name:/{sub(/^name:[ \t]*/,""); print}' "$md")"
         [ "$fm" = "$sname" ] && ok "$name/$sname: frontmatter name matches" || fail "$name/$sname: frontmatter name '$fm' != directory"
+        # Agent Skills limits, which Copilot CLI and other tools enforce: name 1-64
+        # characters, description 1-1024 (the catalog's docs/packaging.md, section 5).
+        dlen="$(awk 'NR>1 && /^---/{exit} /^description:/{sub(/^description:[ \t]*/,""); printf "%s", $0}' "$md" | wc -m | tr -d ' ')"
+        [ "${#sname}" -le 64 ] || fail "$name/$sname: skill name is ${#sname} characters; the limit is 64"
+        if [ "$dlen" -ge 1 ] && [ "$dlen" -le 1024 ]; then ok "$name/$sname: description is $dlen characters (limit 1024)"
+        else fail "$name/$sname: description is $dlen characters; the limit is 1024"; fi
     done
 done
 
