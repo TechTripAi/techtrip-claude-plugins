@@ -1,5 +1,7 @@
 # claude-sessions
 
+**[Install and update](#install-and-update):** Claude Code only
+
 Find, list, resume and summarize past Claude Code sessions, across every project on this
 machine or just the directory you are in.
 
@@ -29,12 +31,28 @@ adds a section per thread, a cost table per thread, files edited, and a condense
 transcript. Cost is Claude Code's own record for the session, split across threads by
 token usage.
 
-## Install
+## Install and update
+
+This plugin is for Claude Code only. It reads Claude Code's own session store, so it has
+nothing to work on in Copilot CLI, Codex, Grok Build or any other tool, and it is not
+offered for them even where their catalog view lists it.
+
+Type this in Claude Code:
 
 ```
 /plugin marketplace add TechTripAi/TechTrip-AI-plugins
 /plugin install claude-sessions@TechTrip-AI-plugins
 ```
+
+To update:
+
+```
+/plugin marketplace update TechTrip-AI-plugins
+/plugin update claude-sessions@TechTrip-AI-plugins
+```
+
+Then run `/reload-plugins` or start a new session. To remove it:
+`/plugin uninstall claude-sessions@TechTrip-AI-plugins`.
 
 ## First run: the tour and the doctor
 

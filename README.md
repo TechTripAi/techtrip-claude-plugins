@@ -1,18 +1,37 @@
 # techtrip-claude-plugins
 
+**[Install and update](#install-and-update):** Claude Code only
+
 TechTrip AI's **Claude Code–specific plugins**, one directory each under `plugins/`. These are
 small tools that only make sense inside Claude Code (they read its session store, its
-settings, its transcripts). Anything that targets other harnesses too (Copilot CLI, Cursor,
-Codex, or anything that reads `SKILL.md`) lives in its own repository instead.
+settings, its transcripts). Anything that targets other harnesses too (Copilot CLI, Codex,
+Grok Build, or anything that reads `SKILL.md`) lives in its own repository instead.
+
+## Install and update
+
+The plugins here are for Claude Code only. They read files that only Claude Code writes,
+so they are not offered for Copilot CLI, Codex, Grok Build or any other tool, even where
+that tool's catalog view lists them.
 
 Users never add this repository directly. Every TechTrip plugin is installed from the one
-public catalog, [TechTrip-AI-plugins](https://github.com/TechTripAi/TechTrip-AI-plugins):
+public catalog, [TechTrip-AI-plugins](https://github.com/TechTripAi/TechTrip-AI-plugins).
+Type this in Claude Code:
 
 ```
 /plugin marketplace add TechTripAi/TechTrip-AI-plugins
 /plugin install claude-sessions@TechTrip-AI-plugins
 /claude-sessions:sessions-briefing
 ```
+
+To update:
+
+```
+/plugin marketplace update TechTrip-AI-plugins
+/plugin update claude-sessions@TechTrip-AI-plugins
+```
+
+Then run `/reload-plugins` or start a new session. To remove a plugin:
+`/plugin uninstall claude-sessions@TechTrip-AI-plugins`.
 
 ## Plugins in this repository
 
@@ -24,8 +43,8 @@ public catalog, [TechTrip-AI-plugins](https://github.com/TechTripAi/TechTrip-AI-
 
 One repository per domain. A Claude-only domain (this one) may hold several plugins under
 `plugins/`; the catalog points at each with a `git-subdir` entry. A cross-harness domain is one
-plugin at its repository root with many skills, because Copilot CLI reads the same catalog but
-cannot point into a subdirectory. The full specification is the catalog's
+plugin at its repository root with many skills, which the catalog points at with a `url` entry,
+the form every harness that reads the catalog accepts. The full specification is the catalog's
 [docs/packaging.md](https://github.com/TechTripAi/TechTrip-AI-plugins/blob/main/docs/packaging.md).
 
 ## Conventions every plugin here follows
