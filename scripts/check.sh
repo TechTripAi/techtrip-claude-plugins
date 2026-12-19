@@ -50,6 +50,14 @@ for p in plugins/*/; do
         [ "${#sname}" -le 64 ] || fail "$name/$sname: skill name is ${#sname} characters; the limit is 64"
         if [ "$dlen" -ge 1 ] && [ "$dlen" -le 1024 ]; then ok "$name/$sname: description is $dlen characters (limit 1024)"
         else fail "$name/$sname: description is $dlen characters; the limit is 1024"; fi
+        # A skill that runs the plugin's script declares what it needs (packaging.md,
+        # section 5). The tour teaches and runs nothing, so it carries no such line.
+        case "$(awk 'NR>1 && /^---/{exit} /^description:/{print}' "$md")" in
+            *"Teaching guide"*) ;;
+            *) clen="$(awk 'NR>1 && /^---/{exit} /^compatibility:/{sub(/^compatibility:[ \t]*/,""); printf "%s", $0}' "$md" | wc -m | tr -d ' ')"
+               if [ "$clen" -ge 1 ] && [ "$clen" -le 500 ]; then ok "$name/$sname: declares compatibility ($clen characters)"
+               else fail "$name/$sname: must declare compatibility, 1 to 500 characters (has $clen)"; fi ;;
+        esac
     done
 done
 

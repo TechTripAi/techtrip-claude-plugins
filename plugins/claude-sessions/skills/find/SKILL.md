@@ -1,6 +1,7 @@
 ---
 name: find
 description: Find, list, search and resume past Claude Code sessions, across every project on this machine or just the current directory, with the directory, session id, status (running, exited, crashed), last active time, the last thing the user said and Claude's last reply, and the exact command to resume. Use this whenever the user has lost, closed, crashed or forgotten a session and wants it back ("I closed claude by mistake", "where was I"), wants to know which session a past conversation happened in ("the session where I asked about X"), wants a list or timeline of sessions ("list the sessions in here"), wants a session id or resume command, or asks what a session ended on. Also use it for how sessions are stored, how to search or clean up ~/.claude/projects, or to check whether the session tools can run on this machine ("run the doctor"). Prefer it over hand-rolled grep over ~/.claude. Part of the claude-sessions plugin; siblings are summarize and sessions-briefing (the guided tour).
+compatibility: "Claude Code only, 2.1.223 or newer. Requires Python 3.9 or newer, standard library only. macOS or Linux. The script's doctor subcommand reports what is missing."
 ---
 
 # claude-sessions: find
