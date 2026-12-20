@@ -1,6 +1,7 @@
 ---
 name: summarize
 description: Summarize one past Claude Code session the way a colleague would tell you about it, on screen or as a markdown file, at two depths. Brief is a short conversational write-up in four fixed sections (the header with the resume command, what happened, where it stands, cost); full adds a section per topic, a cost table, files edited and a condensed transcript. Use this whenever the user wants a session summarised, recapped, written up, exported as notes, turned into a handoff or status document, or mined for its decisions, open questions or cost ("summarize that session", "what happened in the session where I asked about X", "how much did that session cost", "export the session to markdown", "write it up so I don't lose it"). Asks depth and destination when the request leaves them open, warns when a session ran over several days and mixes topics, and writes a file only where the user says. Part of the claude-sessions plugin; find locates the session, sessions-briefing is the guided tour.
+compatibility: "Claude Code only, 2.1.223 or newer. Requires Python 3.9 or newer, standard library only. macOS or Linux. The script's doctor subcommand reports what is missing."
 ---
 
 # claude-sessions: summarize
